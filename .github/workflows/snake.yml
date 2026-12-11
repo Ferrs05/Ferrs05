@@ -1,4 +1,4 @@
-name: Generate contribution snake
+name: Refresh profile graphics
 
 on:
   schedule:
@@ -15,15 +15,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
+
+      - name: Build live player card
+        run: python3 scripts/pixelart.py card dist/player-card.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Generate snake SVGs
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg?color_snake=#0c0c0b&color_dots=#ebedf0,#e4f5a8,#c4e85a,#9bc52a,#5a7a1a
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=#d4ff3a&color_dots=#161b22,#2a3d12,#4d6b14,#8db526,#d4ff3a
+            dist/github-snake.svg?color_snake=#5b2a86&color_dots=#ebedf0,#ffd9c7,#ff9f7a,#ff6b3d,#c2410c
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=#d4ff3a&color_dots=#161b22,#2b1a4f,#5b2a86,#b8336a,#ff4f1f
 
-      - name: Push SVGs to the output branch
+      - name: Push graphics to the output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
