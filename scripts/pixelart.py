@@ -203,6 +203,8 @@ STYLE = """<style>
 @keyframes scroll{to{transform:translateX(-1000px)}}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin 1.2s steps(1) infinite}
 @keyframes spin{25%{transform:scaleX(.6)}50%{transform:scaleX(.15)}75%{transform:scaleX(.6)}}
+.nudge{animation:nudge 1.2s steps(1) infinite}
+@keyframes nudge{50%{transform:translateY(4px)}}
 .pop{animation:pop .35s steps(2) both}
 @keyframes pop{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -320,28 +322,42 @@ def header() -> str:
     return svg(W, H, "".join(body), "FERRY: full-stack developer for web, Android and Odoo")
 
 
-# ---------------------------------------------------------------- banners
-BANNERS = {
-    "player": ("pad", "PLAYER SELECT", "P1 READY"),
-    "quest": ("sword", "CURRENT QUEST", "IN PROGRESS"),
-    "stages": ("flag", "STAGE SELECT", "WORLD 1"),
-    "side": ("scroll", "SIDE QUESTS", "BONUS"),
-    "inventory": ("chest", "INVENTORY", "EQUIPPED"),
-    "rules": ("heart", "HOUSE RULES", "x3"),
-    "scores": ("star", "HIGH SCORES", "LIVE"),
+# ---------------------------------------------------------------- menu
+# Collapsible menu buttons: shown inside <summary>, so each one reads as "click to open".
+MENU = {
+    "stages": ("flag", "STAGE SELECT", "4 STAGES"),
+    "side": ("scroll", "SIDE QUESTS", "4 BONUS"),
+    "inventory": ("chest", "INVENTORY", "LOADOUT"),
+    "rules": ("heart", "HOUSE RULES", "3 RULES"),
+    "scores": ("star", "HIGH SCORES", "STREAK"),
 }
 
 
-def banner(icon: str, label: str, tag: str) -> str:
-    W, H = 1000, 72
-    iw, ih = sprite_size(icon, 5)
+def menu_item(icon: str, label: str, tag: str) -> str:
+    W, H = 1000, 64
+    iw, ih = sprite_size(icon, 4)
     body = [
         frame(W, H),
-        sprite(icon, 24 + (40 - iw) // 2, (H - ih) // 2, 5),
-        text(label, 88, 22, 4, LIME),
-        text(tag, W - 28, 26, 3, DIM, anchor="end"),
+        sprite(icon, 24 + (32 - iw) // 2, (H - ih) // 2, 4),
+        text(label, 76, 18, 4, LIME),
+        text(tag, W - 72, 22, 3, DIM, anchor="end"),
+        # pixel "open" arrow on the right, nudging down
+        f'<path class="nudge" fill="{GOLD}" d="M944 24h30v6h-30zM950 30h18v6h-18zM956 36h6v6h-6z"/>',
     ]
-    return svg(W, H, "".join(body), label.title())
+    return svg(W, H, "".join(body), f"{label.title()}: click to open")
+
+
+def quest_strip() -> str:
+    W, H = 1000, 64
+    iw, ih = sprite_size("sword", 4)
+    body = [
+        frame(W, H, LIME, NIGHT),
+        sprite("sword", 24 + (32 - iw) // 2, (H - ih) // 2, 4),
+        text("QUEST:", 76, 22, 3, GOLD),
+        text("ODOO 16 @ WABE", 76 + text_width("QUEST: ", 3), 22, 3, BONE),
+        text("IN PROGRESS", W - 28, 22, 3, LIME, cls="blink", anchor="end"),
+    ]
+    return svg(W, H, "".join(body), "Current quest: Odoo 16 at WABE, in progress")
 
 
 # ---------------------------------------------------------------- footer
@@ -472,9 +488,10 @@ def main(argv: list[str]) -> None:
         target.mkdir(parents=True, exist_ok=True)
         (target / "header.svg").write_text(header(), encoding="utf-8")
         (target / "footer.svg").write_text(footer(), encoding="utf-8")
-        for key, args in BANNERS.items():
-            (target / f"banner-{key}.svg").write_text(banner(*args), encoding="utf-8")
-        print(f"wrote {2 + len(BANNERS)} files to {target}")
+        (target / "quest.svg").write_text(quest_strip(), encoding="utf-8")
+        for key, args in MENU.items():
+            (target / f"menu-{key}.svg").write_text(menu_item(*args), encoding="utf-8")
+        print(f"wrote {3 + len(MENU)} files to {target}")
     else:
         token = os.environ.get("GITHUB_TOKEN")
         if not token:

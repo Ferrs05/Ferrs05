@@ -10,6 +10,8 @@
 @keyframes scroll{to{transform:translateX(-1000px)}}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin 1.2s steps(1) infinite}
 @keyframes spin{25%{transform:scaleX(.6)}50%{transform:scaleX(.15)}75%{transform:scaleX(.6)}}
+.nudge{animation:nudge 1.2s steps(1) infinite}
+@keyframes nudge{50%{transform:translateY(4px)}}
 .pop{animation:pop .35s steps(2) both}
 @keyframes pop{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}

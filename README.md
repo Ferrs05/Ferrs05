@@ -10,19 +10,17 @@
   <a href="https://instagram.com/ferr.spt"><img src="https://img.shields.io/badge/▶_INSTAGRAM-ff5fa2?style=for-the-badge&logo=instagram&logoColor=0d0b1e" alt="Instagram" /></a>
 </p>
 
-<img src="assets/banner-player.svg" width="100%" alt="Player select" />
-
 <p align="center">
   <img src="https://raw.githubusercontent.com/Ferrs05/Ferrs05/output/player-card.svg" width="100%" alt="Player card: Ferry Saputra, full-stack dev at WABE, Bali. Repositories by language and contribution count, refreshed daily." />
 </p>
 
-<img src="assets/banner-quest.svg" width="100%" alt="Current quest" />
+<img src="assets/quest.svg" width="100%" alt="Current quest: Odoo 16 at WABE, in progress" />
 
-> ⚔️ **IT Staff Intern @ WABE** · `Odoo 16`<br/>
-> I turn inventory and purchasing processes into Odoo: I read how a process works today, connect the records, set the permissions, and build reports people can actually review.<br/>
-> Outside work I build the same way: start with a real question, then wire the screen to the logic that answers it.
+<p align="center"><sub>IT Staff Intern @ WABE · turning inventory &amp; purchasing processes into Odoo 16 workflows, permissions and reports people can actually review.</sub></p>
 
-<img src="assets/banner-stages.svg" width="100%" alt="Stage select" />
+<details>
+<summary><img src="assets/menu-stages.svg" width="94%" alt="Stage select: click to open" /></summary>
+<br/>
 
 <table>
   <tr>
@@ -82,7 +80,11 @@
   </tr>
 </table>
 
-<img src="assets/banner-side.svg" width="100%" alt="Side quests" />
+</details>
+
+<details>
+<summary><img src="assets/menu-side.svg" width="94%" alt="Side quests: click to open" /></summary>
+<br/>
 
 | Bonus stage | Type | Loot |
 |---|---|---|
@@ -91,7 +93,11 @@
 | 🐾 [**Animal classification**](https://github.com/Ferrs05/Animal-Classification-Using-ANN) | Neural nets | Image classifier on an artificial neural network with a Gradio interface |
 | 🎁 [**Virtual gifts**](https://github.com/Ferrs05/virtual-gifts) | Laravel | Virtual gift interactions with a Vite-powered frontend |
 
-<img src="assets/banner-inventory.svg" width="100%" alt="Inventory" />
+</details>
+
+<details>
+<summary><img src="assets/menu-inventory.svg" width="94%" alt="Inventory: click to open" /></summary>
+<br/>
 
 <table align="center">
   <tr>
@@ -111,7 +117,11 @@
   </tr>
 </table>
 
-<img src="assets/banner-rules.svg" width="100%" alt="House rules" />
+</details>
+
+<details>
+<summary><img src="assets/menu-rules.svg" width="94%" alt="House rules: click to open" /></summary>
+<br/>
 
 | | Rule | Seen in |
 |:-:|---|---|
@@ -119,11 +129,17 @@
 | ❤️ | **Make state changes explicit.** Stock only moves when a request changes state: approval takes, a return gives back. | Inventory |
 | ❤️ | **Decide where data lives.** Text in localStorage, media in IndexedDB, and a way out through backup and restore. | Local To-Do |
 
-<img src="assets/banner-scores.svg" width="100%" alt="High scores" />
+</details>
+
+<details>
+<summary><img src="assets/menu-scores.svg" width="94%" alt="High scores: click to open" /></summary>
+<br/>
 
 <p align="center">
   <img src="https://streak-stats.demolab.com?user=Ferrs05&background=0d0b1e&border=5b2a86&border_radius=0&ring=d4ff3a&fire=ff4f1f&currStreakNum=ece7da&currStreakLabel=d4ff3a&sideNums=ece7da&sideLabels=ffd23f&dates=8f86b3&stroke=5b2a86" alt="Contribution streak" />
 </p>
+
+</details>
 
 <p align="center">
   <picture>
